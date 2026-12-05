@@ -1,4 +1,5 @@
 # تولید src/index.html از داده‌های محصولات
+import time
 def li(items): return "".join(f"<li>{{{{i:check:18:light}}}}<span>{x}</span></li>" for x in items)
 SITES = {"حساب‌یار":"hesabyiar.ir","پیمان":"hesabyiar.ir","هما اس‌ام‌اس":"homasms.ir","منوتم":"menutam.ir","دیدار میت":"didar.poshtone.ir"}
 def demo_btn(name):
@@ -72,7 +73,7 @@ faqh = "".join(f'<details class="k-accordion__item" name="faq"{" open" if i==0 e
 options = "".join(f"<option>{x}</option>" for x in ["مشاوره / نمی‌دانم","ERP سازمانی پشتوان","حساب‌یار","پیمان","روند","CRM پشتوان","منوتم","دیدار میت","مرزگارد","Payto","هما اس‌ام‌اس","ساخت نرم‌افزار سفارشی"])
 
 t = open(__file__.replace("gen.py","template.html"),encoding="utf-8").read()
-for k,v in dict(LOGO=logo,LOGOFULL=logo_full,CARDS=cards,ORBIT=orbit,LINES=lines,MARQ=marq,FAQ=faqh,BARS=bars,OPTIONS=options).items():
+for k,v in dict(V=str(int(time.time())),LOGO=logo,LOGOFULL=logo_full,CARDS=cards,ORBIT=orbit,LINES=lines,MARQ=marq,FAQ=faqh,BARS=bars,OPTIONS=options).items():
     t = t.replace("%"+k+"%", v)
 t = t.replace("%HOMA_BTN%", demo_btn("هما اس‌ام‌اس")).replace("%MG_BTN%", demo_btn("مرزگارد")).replace("%PT_BTN%", demo_btn("Payto"))
 open(__file__.replace("gen.py","index.html"),"w",encoding="utf-8").write(t)
