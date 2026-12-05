@@ -58,7 +58,8 @@ for i,(ic,t,href,ring) in enumerate(orbit_items):
     lines += f'<path d="M50 50L{x:.2f} {y:.2f}"/><path class="pulse" style="--d:{i}" pathLength="100" d="M{x:.2f} {y:.2f}L50 50"/>'
 
 logo = '<img class="logo" src="assets/logo-mark.webp" width="160" height="160" alt="">'
-logo_full = '<img class="logo-full" src="assets/logo.webp" width="720" height="720" loading="lazy" alt="لوگوی پشتوان">'
+logo_full = '<img class="logo-full" src="assets/logo.webp" width="400" height="400" decoding="async" fetchpriority="high" alt="لوگوی پشتوان">'
+logo_lazy = logo_full.replace(' fetchpriority="high"', ' loading="lazy"')
 
 names = ["ERP سازمانی","حساب‌یار","پیمان","روند","CRM","منوتم","دیدار میت","مرزگارد","Payto","هما اس‌ام‌اس"]
 marq = "".join(f"<span>{x}</span>" for x in names)
@@ -73,7 +74,7 @@ faqh = "".join(f'<details class="k-accordion__item" name="faq"{" open" if i==0 e
 options = "".join(f"<option>{x}</option>" for x in ["مشاوره / نمی‌دانم","ERP سازمانی پشتوان","حساب‌یار","پیمان","روند","CRM پشتوان","منوتم","دیدار میت","مرزگارد","Payto","هما اس‌ام‌اس","ساخت نرم‌افزار سفارشی"])
 
 t = open(__file__.replace("gen.py","template.html"),encoding="utf-8").read()
-for k,v in dict(V=str(int(time.time())),LOGO=logo,LOGOFULL=logo_full,CARDS=cards,ORBIT=orbit,LINES=lines,MARQ=marq,FAQ=faqh,BARS=bars,OPTIONS=options).items():
+for k,v in dict(V=str(int(time.time())),LOGO=logo,LOGOFULL=logo_full,LOGOLAZY=logo_lazy,CARDS=cards,ORBIT=orbit,LINES=lines,MARQ=marq,FAQ=faqh,BARS=bars,OPTIONS=options).items():
     t = t.replace("%"+k+"%", v)
 t = t.replace("%HOMA_BTN%", demo_btn("هما اس‌ام‌اس")).replace("%MG_BTN%", demo_btn("مرزگارد")).replace("%PT_BTN%", demo_btn("Payto"))
 open(__file__.replace("gen.py","index.html"),"w",encoding="utf-8").write(t)

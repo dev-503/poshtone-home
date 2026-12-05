@@ -159,3 +159,5 @@ form{display:grid;gap:.4rem}label{font-size:.85rem;margin-top:.5rem}form .k-btn{
 @media (max-width:48rem){.products,.plugins{grid-template-columns:minmax(0,1fr)}.product.wide{flex-direction:column}.product.wide>*{flex:none}.wide>.visual{border-inline-start:0;border-top:1px solid var(--line)}.checks.two{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 1rem}.foot-cta .k-btn{width:100%}.sla,.mon,.sup,.fast{grid-column:span 6}.cta{display:none}.burger{margin-inline-start:auto}.stats{gap:1.5rem}}
 @media (max-width:30rem){.steps{grid-template-columns:1fr}.v-menu{gap:.75rem}.phone{width:9.5rem}.v-att{gap:.75rem}.finger{width:5.5rem;height:5.5rem}.visual{padding:1.25rem .75rem}.boxes span{width:2.3rem}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.orbit .pulse,.ring,.fly,.typing,.pipe i{display:none}}
+
+.off *,.off *::before,.off *::after{animation-play-state:paused!important}

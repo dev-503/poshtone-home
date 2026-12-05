@@ -1,5 +1,5 @@
 // ساخت خروجی: node src/build.mjs  →  dist/ (برای Cloudflare Pages)
-import { readFileSync as R, writeFileSync as W, mkdirSync, copyFileSync } from "node:fs";
+import { readFileSync as R, writeFileSync as W, mkdirSync, copyFileSync, rmSync } from "node:fs";
 const K = (process.env.KASHI_DIR || "../kashi") + "/packages";
 const { iconSvg } = await import((await import("node:path")).resolve(K, "icons/dist/index.js"));
 const here = new URL(".", import.meta.url).pathname, out = here + "../dist/";
@@ -21,8 +21,9 @@ const kashi = "@layer kashi.tokens, kashi.base, kashi.components;\n" +
   `@layer kashi.components{\n${comps.map((c) => R(`${K}/css/src/components/${c}.css`, "utf8")).join("\n")}\n}\n`;
 
 W(out + "index.html", html);
-W(out + "assets/kashi.css", "/* Kashi UI — MIT — github.com/Sepantapouya/Kashi */\n" + kashi);
-copyFileSync(here + "site.css", out + "assets/site.css");
+const min = (s) => s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, " ").replace(/\s*([{};,])\s*/g, "$1").replace(/;}/g, "}").trim();
+W(out + "assets/app.css", "/* Kashi UI (MIT) github.com/Sepantapouya/Kashi */" + min(kashi + R(here + "site.css", "utf8")));
+for (const f of ["kashi.css", "site.css"]) rmSync(out + "assets/" + f, { force: true });
 copyFileSync(here + "main.js", out + "assets/main.js");
 for (const f of ["logo-mark.webp", "logo.webp", "favicon.png", "og.jpg"]) copyFileSync(here + f, out + "assets/" + f);
 copyFileSync(here + "Vazirmatn.woff2", out + "assets/Vazirmatn.woff2");

@@ -3,6 +3,12 @@
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.documentElement.classList.add("js");
 
+  // انیمیشن‌های بیرون از دید متوقف می‌شوند تا پردازنده درگیر نشود
+  if ("IntersectionObserver" in window) {
+    const vis = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("off", !e.isIntersecting)), { rootMargin: "120px" });
+    $$(".hero,.marquee,.block,.foot").forEach((el) => vis.observe(el));
+  }
+
   // نوار بالا و منوی موبایل
   const nav = $("#nav"), burger = $(".burger"), links = $("#links");
   addEventListener("scroll", () => nav.toggleAttribute("data-scrolled", scrollY > 10), { passive: true });
