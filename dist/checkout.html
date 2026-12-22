@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>تسویه حساب — پشتوان</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="stylesheet" href="assets/app.css?v=1797945397">
+<link rel="stylesheet" href="assets/cart.css?v=1797945397">
+<script src="assets/cart.js?v=1797945397" defer></script>
+</head>
+<body>
+<main class="checkout" id="checkout">
+  <a href="/">← بازگشت به پشتوان</a>
+  <h1>تسویه حساب</h1>
+  <div id="result" role="status" hidden></div>
+  <div id="cart-view">
+    <p id="empty" hidden>سبد خرید شما خالی است. <a href="/#products">دیدن محصولات</a></p>
+    <div id="summary">در حال دریافت سبد خرید…</div>
+    <form id="order-form" hidden>
+      <label for="c-name">نام و نام خانوادگی</label><div class="k-input"><input class="k-input__control" id="c-name" name="name" autocomplete="name" required minlength="2" maxlength="80"></div>
+      <label for="c-phone">شمارهٔ موبایل</label><div class="k-input"><input class="k-input__control" id="c-phone" name="phone" type="tel" dir="ltr" autocomplete="tel" placeholder="09123456789" required maxlength="20"></div>
+      <label for="c-email">ایمیل (اختیاری)</label><div class="k-input"><input class="k-input__control" id="c-email" name="email" type="email" dir="ltr" autocomplete="email" maxlength="120"></div>
+      <label for="c-note">توضیح (اختیاری)</label><div class="k-input area"><textarea class="k-input__control" id="c-note" name="note" rows="3" maxlength="1000"></textarea></div>
+      <p id="hint"></p>
+      <button class="k-btn k-btn--primary k-btn--lg" id="submit" type="submit">ثبت سفارش</button>
+      <p id="status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</main>
+</body>
+</html>
