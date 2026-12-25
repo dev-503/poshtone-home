@@ -87,6 +87,13 @@ h1,h2,h3{line-height:1.35;text-wrap:balance}p{margin:0}
 /* منو */
 .v-menu{display:flex;gap:1.5rem;align-items:center;justify-content:center;max-width:26rem}.phone{width:11rem;display:grid;gap:.55rem;padding:.9rem .7rem 1.2rem;border-radius:1.5rem;border:2px solid #343a78;background:#0c0d24}.phone .title{display:flex;gap:.4rem;justify-content:center;font-weight:700}.phone .item{display:flex;gap:.6rem;align-items:center;padding:.5rem;border-radius:.7rem;background:#1b1e48;animation:in 6s infinite;animation-delay:calc(var(--d)*.5s)}.phone .item i{width:2rem;height:2rem;border-radius:.5rem;background:linear-gradient(135deg,var(--vio),var(--lj))}
 .qr{position:relative;padding:.8rem;border-radius:1rem;background:#fff;color:#171a52;display:grid}.qr em{position:absolute;inset:10% 8% auto;height:2px;background:var(--lj);box-shadow:0 0 .7rem 2px var(--lj4);animation:scan 2s ease-in-out infinite alternate}
+/* دیا */
+.v-deia{display:grid;gap:1rem;max-width:24rem}.hubw{position:relative;width:10rem;margin-block:1.3rem;aspect-ratio:1;margin-inline:auto;border-radius:50%;border:1px dashed var(--line)}
+.core-ai{position:absolute;inset:50% auto auto 50%;translate:-50% -50%;display:grid;place-items:center;width:3.6rem;height:3.6rem;border-radius:50%;background:linear-gradient(140deg,#6185fd,#a477e0);color:#fff;box-shadow:0 0 2.5rem rgb(164 119 224/.7);animation:glow 2s ease-in-out infinite alternate}
+.sat{position:absolute;inset:50% auto auto 50%;display:grid;place-items:center;width:2.2rem;height:2.2rem;margin:-1.1rem;border-radius:.7rem;background:#14163a;border:1px solid var(--lj4);color:var(--lj3);transform:rotate(var(--a)) translateY(-5rem) rotate(calc(var(--a)*-1));animation:satp 4s ease-in-out infinite;animation-delay:calc(var(--d)*.45s)}
+@keyframes satp{50%{border-color:var(--teal);color:var(--teal)}}
+
+.agent{display:grid;gap:.5rem;font-size:.78rem}.cmd{display:flex;gap:.4rem;align-items:center;padding:.5rem .8rem;border-radius:.8rem;background:#1b1e4d;color:#c9a8f5}.agent ul{list-style:none;margin:0;padding:0;display:grid;gap:.3rem}.agent li{display:flex;gap:.45rem;align-items:center;padding:.35rem .7rem;border-radius:.6rem;background:#14163a;animation:in 6s infinite;animation-delay:calc(var(--d)*.9s)}.agent li svg{color:var(--teal)}
 /* دیدار میت */
 .v-meet{display:grid;gap:.75rem;max-width:24rem}.v-meet .grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
 .tile-v{position:relative;display:grid;place-items:center;aspect-ratio:4/3;border-radius:.9rem;background:linear-gradient(150deg,#1b1e4d,#101131);border:2px solid transparent;animation:talk 8s infinite;animation-delay:calc(var(--d)*2s)}

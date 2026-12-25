@@ -1,6 +1,7 @@
 // تنها منبع قیمت‌ها. سرور مبلغ را فقط از همین فایل حساب می‌کند.
 // price: مبلغ به «تومان» (عدد صحیح). null یعنی قیمت اعلام نشده و سفارش بدون پرداخت آنلاین ثبت می‌شود.
 export const CATALOG = {
+  deia:     { name: "هوش مصنوعی دیا",     price: null },
   erp:      { name: "ERP سازمانی پشتوان", price: null },
   hesabyar: { name: "حساب‌یار",           price: null },
   payman:   { name: "پیمان",              price: null },

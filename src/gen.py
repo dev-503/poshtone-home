@@ -1,7 +1,7 @@
 # تولید src/index.html از داده‌های محصولات
 import time
 def li(items): return "".join(f"<li>{{{{i:check:18:light}}}}<span>{x}</span></li>" for x in items)
-SITES = {"حساب‌یار":"hesabyiar.ir","پیمان":"hesabyiar.ir","هما اس‌ام‌اس":"homasms.ir","منوتم":"menutam.ir","دیدار میت":"didar.poshtone.ir"}
+SITES = {"حساب‌یار":"hesabyiar.ir","پیمان":"hesabyiar.ir","هما اس‌ام‌اس":"homasms.ir","منوتم":"menutam.ir","دیدار میت":"didar.poshtone.ir","هوش مصنوعی دیا":"deia.ir"}
 def demo_btn(name):
     if name in SITES:
         d = SITES[name]
@@ -18,7 +18,12 @@ men = '<div class="v v-menu"><div class="phone"><div class="title">{{i:coffee:18
 
 didar = '<div class="v v-meet"><div class="grid">' + "".join(f'<div class="tile-v" style="--d:{i}"><span class="av">{{{{i:user:22:light}}}}</span><small>{n}</small><em></em></div>' for i,n in enumerate(["سارا","امیر","نگار","رضا"])) + '</div><div class="bar"><span>{{i:mic:18:light}}</span><span>{{i:video:18:light}}</span><span class="share">{{i:screen-share:18:light}}</span><span class="end">{{i:phone-call:18:light}}</span></div><div class="enc">{{i:lock:14:light}} رمزنگاری‌شده</div></div>'
 
+deia = '<div class="v v-deia"><div class="hubw"><span class="core-ai">{{i:sparkles:34:light}}</span>' + "".join(f'<span class="sat" style="--a:{a}deg;--d:{i}">{{{{i:{ic}:18}}}}</span>' for i,(a,ic) in enumerate([(0,"calculator"),(60,"calendar-check"),(120,"users"),(180,"fingerprint"),(240,"video"),(300,"chat")])) + '</div><div class="agent"><p class="cmd">{{i:bot:16}} «فاکتورهای معوق را پیگیری کن»</p><ul>' + "".join(f'<li style="--d:{i}">{{{{i:check:14:light}}}}{t}</li>' for i,t in enumerate(["خواندن اقساط از پیمان","ثبت سند در حساب‌یار","ارسال پیامک با هما"])) + '</ul></div></div>'
+
 products = [
+ ("deia","wide","sparkles","هوش مصنوعی دیا","هوش مصنوعی جامع برای نرم‌افزارهای پشتوان",
+  "دیا یک هوش مصنوعی جامع است. همهٔ نرم‌افزارهای ما می‌توانند به آن وصل شوند تا فرایندها از ابتدا تا انتها خودکار انجام شود. حالت ایجنتیک هم دارد: کار را می‌گیرد، مرحله‌ها را خودش پیش می‌برد و نتیجه را گزارش می‌دهد.",
+  ["اتصال به همهٔ نرم‌افزارهای پشتوان","اتوماسیون کامل فرایندها","حالت ایجنتیک برای انجام کار چندمرحله‌ای"], deia),
  ("erp","wide","buildings","ERP سازمانی پشتوان","سامانهٔ یکپارچه برای شرکت‌های بزرگ",
   "مالی، فروش، انبار، تولید و منابع انسانی روی یک پایگاه داده کار می‌کنند. اطلاعات یک بار ثبت می‌شود و همهٔ واحدها همان را می‌بینند.",
   ["ماژول‌های هماهنگ با گردش کار سازمان","سطح دسترسی جدا برای هر نقش","داشبورد و گزارش مدیریتی از کل مجموعه"], erp),
@@ -48,7 +53,7 @@ for pid,cls,ic,name,sub,desc,feats,vis in products:
 <p>{desc}</p><ul class="checks">{li(feats)}</ul>{demo_btn(name)}</div>
 <div class="visual" aria-hidden="true">{vis}</div></article>'''
 
-orbit_items = [("buildings","ERP","p-erp",1),("calculator","حساب‌یار","p-hesabyar",1),("calendar-check","پیمان","p-payman",1),("fingerprint","روند","p-ravand",1),("users","CRM","p-crm",1),("coffee","منوتم","p-menutam",1),("video","دیدار میت","p-didar",1),("shield-check","مرزگارد","p-marzgard",2),("wallet","Payto","p-payto",2),("chat","هما","homa",2)]
+orbit_items = [("sparkles","دیا","p-deia",1),("buildings","ERP","p-erp",1),("calculator","حساب‌یار","p-hesabyar",1),("calendar-check","پیمان","p-payman",1),("fingerprint","روند","p-ravand",1),("users","CRM","p-crm",1),("coffee","منوتم","p-menutam",1),("video","دیدار میت","p-didar",1),("shield-check","مرزگارد","p-marzgard",2),("wallet","Payto","p-payto",2),("chat","هما","homa",2)]
 import math
 orbit = ""; lines = ""
 for i,(ic,t,href,ring) in enumerate(orbit_items):
@@ -61,17 +66,17 @@ logo = '<img class="logo" src="assets/logo-mark.webp" width="160" height="160" a
 logo_full = '<img class="logo-full" src="assets/logo.webp" width="400" height="400" decoding="async" fetchpriority="high" alt="لوگوی پشتوان">'
 logo_lazy = logo_full.replace(' fetchpriority="high"', ' loading="lazy"')
 
-names = ["ERP سازمانی","حساب‌یار","پیمان","روند","CRM","منوتم","دیدار میت","مرزگارد","Payto","هما اس‌ام‌اس"]
+names = ["دیا","ERP سازمانی","حساب‌یار","پیمان","روند","CRM","منوتم","دیدار میت","مرزگارد","Payto","هما اس‌ام‌اس"]
 marq = "".join(f"<span>{x}</span>" for x in names)
 
 bars = "".join(f'<span><i style="--h:{a}%;--d:{i}"></i><i class="o" style="--h:{b}%;--d:{i}"></i></span>' for i,(a,b) in enumerate([(45,30),(60,38),(52,44),(75,40),(68,50),(90,46)]))
 
-faq = [("پشتوان چه محصولاتی دارد؟","هفت نرم‌افزار (ERP سازمانی، حساب‌یار، پیمان، روند، CRM، منوتم و دیدار میت)، دو افزونهٔ وردپرس (مرزگارد و Payto) و پنل پیامکی هما اس‌ام‌اس."),
- ("کدام محصول برای کسب‌وکار من مناسب است؟","برای سازمان چندواحدی ERP، برای بازرگانی و تولیدی حساب‌یار، برای فروش قسطی پیمان و برای کافه منوتم و برای جلسات آنلاین امن دیدار میت را ببینید. اگر مطمئن نیستید، در فرم تماس کارتان را توضیح دهید."),
- ("می‌توانم قبل از خرید دمو ببینم؟","حساب‌یار، پیمان، منوتم، دیدار میت و هما اس‌ام‌اس از دکمهٔ «ورود به سایت» در دسترس‌اند. برای بقیهٔ محصولات «درخواست دمو» را بزنید."),
+faq = [("پشتوان چه محصولاتی دارد؟","هشت نرم‌افزار (دیا، ERP سازمانی، حساب‌یار، پیمان، روند، CRM، منوتم و دیدار میت)، دو افزونهٔ وردپرس (مرزگارد و Payto) و پنل پیامکی هما اس‌ام‌اس."),
+ ("کدام محصول برای کسب‌وکار من مناسب است؟","برای خودکار کردن کارها بین نرم‌افزارها دیا را ببینید. برای سازمان چندواحدی ERP، برای بازرگانی و تولیدی حساب‌یار، برای فروش قسطی پیمان و برای کافه منوتم و برای جلسات آنلاین امن دیدار میت را ببینید. اگر مطمئن نیستید، در فرم تماس کارتان را توضیح دهید."),
+ ("می‌توانم قبل از خرید دمو ببینم؟","دیا، حساب‌یار، پیمان، منوتم، دیدار میت و هما اس‌ام‌اس از دکمهٔ «ورود به سایت» در دسترس‌اند. برای بقیهٔ محصولات «درخواست دمو» را بزنید."),
  ("افزونه‌ها روی چه سایتی نصب می‌شوند؟","مرزگارد و Payto افزونهٔ وردپرس هستند و روی سایت وردپرسی شما نصب می‌شوند.")]
 faqh = "".join(f'<details class="k-accordion__item" name="faq"{" open" if i==0 else ""}><summary class="k-accordion__trigger">{q}</summary><div class="k-accordion__content">{a}</div></details>' for i,(q,a) in enumerate(faq))
-options = "".join(f"<option>{x}</option>" for x in ["مشاوره / نمی‌دانم","ERP سازمانی پشتوان","حساب‌یار","پیمان","روند","CRM پشتوان","منوتم","دیدار میت","مرزگارد","Payto","هما اس‌ام‌اس","ساخت نرم‌افزار سفارشی"])
+options = "".join(f"<option>{x}</option>" for x in ["مشاوره / نمی‌دانم","هوش مصنوعی دیا","ERP سازمانی پشتوان","حساب‌یار","پیمان","روند","CRM پشتوان","منوتم","دیدار میت","مرزگارد","Payto","هما اس‌ام‌اس","ساخت نرم‌افزار سفارشی"])
 
 t = open(__file__.replace("gen.py","template.html"),encoding="utf-8").read()
 for k,v in dict(V=str(int(time.time())),LOGO=logo,LOGOFULL=logo_full,LOGOLAZY=logo_lazy,CARDS=cards,ORBIT=orbit,LINES=lines,MARQ=marq,FAQ=faqh,BARS=bars,OPTIONS=options).items():
