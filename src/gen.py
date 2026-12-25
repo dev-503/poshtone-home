@@ -18,12 +18,12 @@ men = '<div class="v v-menu"><div class="phone"><div class="title">{{i:coffee:18
 
 didar = '<div class="v v-meet"><div class="grid">' + "".join(f'<div class="tile-v" style="--d:{i}"><span class="av">{{{{i:user:22:light}}}}</span><small>{n}</small><em></em></div>' for i,n in enumerate(["سارا","امیر","نگار","رضا"])) + '</div><div class="bar"><span>{{i:mic:18:light}}</span><span>{{i:video:18:light}}</span><span class="share">{{i:screen-share:18:light}}</span><span class="end">{{i:phone-call:18:light}}</span></div><div class="enc">{{i:lock:14:light}} رمزنگاری‌شده</div></div>'
 
-deia = '<div class="v v-deia"><div class="hubw"><span class="core-ai">{{i:sparkles:34:light}}</span>' + "".join(f'<span class="sat" style="--a:{a}deg;--d:{i}">{{{{i:{ic}:18}}}}</span>' for i,(a,ic) in enumerate([(0,"calculator"),(60,"calendar-check"),(120,"users"),(180,"fingerprint"),(240,"video"),(300,"chat")])) + '</div><div class="agent"><p class="cmd">{{i:bot:16}} «فاکتورهای معوق را پیگیری کن»</p><ul>' + "".join(f'<li style="--d:{i}">{{{{i:check:14:light}}}}{t}</li>' for i,t in enumerate(["خواندن اقساط از پیمان","ثبت سند در حساب‌یار","ارسال پیامک با هما"])) + '</ul></div></div>'
+deia = '<div class="v v-deia"><div class="web"><svg viewBox="0 0 200 200" aria-hidden="true">' + "".join(f'<path d="M100 100Q{x2} {y2} {x} {y}"/><path class="fl" pathLength="100" style="--d:{k}" d="M100 100Q{x2} {y2} {x} {y}"/>' for k,(x,y,x2,y2) in enumerate([(100,22,130,60),(168,62,150,70),(168,138,150,130),(100,178,70,140),(32,138,52,130),(32,62,50,70)])) + '</svg><span class="orb"></span>' + "".join(f'<span class="nd" style="--x:{x}%;--y:{y}%;--d:{k}">{{{{i:{ic}:18}}}}</span>' for k,(x,y,ic) in enumerate([(50,11,"calculator"),(84,31,"calendar-check"),(84,69,"users"),(50,89,"fingerprint"),(16,69,"video"),(16,31,"chat")])) + '</div><div class="task"><p class="ask">«فاکتورهای معوق را پیگیری کن»</p><ol>' + "".join(f'<li style="--d:{i}"><i></i>{t}</li>' for i,t in enumerate(["خواندن اقساط","ثبت سند","ارسال پیامک"])) + '</ol></div></div>'
 
 products = [
- ("deia","wide","sparkles","هوش مصنوعی دیا","هوش مصنوعی جامع برای نرم‌افزارهای پشتوان",
-  "دیا یک هوش مصنوعی جامع است. همهٔ نرم‌افزارهای ما می‌توانند به آن وصل شوند تا فرایندها از ابتدا تا انتها خودکار انجام شود. حالت ایجنتیک هم دارد: کار را می‌گیرد، مرحله‌ها را خودش پیش می‌برد و نتیجه را گزارش می‌دهد.",
-  ["اتصال به همهٔ نرم‌افزارهای پشتوان","اتوماسیون کامل فرایندها","حالت ایجنتیک برای انجام کار چندمرحله‌ای"], deia),
+ ("deia","wide","sparkles","هوش مصنوعی دیا","هوش مصنوعی جامع پشتوان",
+  "دیا همهٔ نرم‌افزارهای پشتوان را به هم وصل می‌کند و کارها را از اول تا آخر خودکار انجام می‌دهد. در حالت ایجنتیک، کار را می‌گیرد، مرحله‌ها را خودش پیش می‌برد و نتیجه را گزارش می‌دهد.",
+  ["اتصال به همهٔ نرم‌افزارها","اتوماسیون کامل فرایندها","حالت ایجنتیک برای کارهای چندمرحله‌ای"], deia),
  ("erp","wide","buildings","ERP سازمانی پشتوان","سامانهٔ یکپارچه برای شرکت‌های بزرگ",
   "مالی، فروش، انبار، تولید و منابع انسانی روی یک پایگاه داده کار می‌کنند. اطلاعات یک بار ثبت می‌شود و همهٔ واحدها همان را می‌بینند.",
   ["ماژول‌های هماهنگ با گردش کار سازمان","سطح دسترسی جدا برای هر نقش","داشبورد و گزارش مدیریتی از کل مجموعه"], erp),
