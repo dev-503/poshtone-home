@@ -11,16 +11,3 @@ binding = "ASSETS"
 # [[kv_namespaces]]
 # binding = "LEADS"
 # id = "PUT_ID_HERE"
-
-# سفارش‌ها (لازم برای تسویه‌حساب):
-#   npx wrangler d1 create poshtone-shop
-#   npx wrangler d1 execute poshtone-shop --remote --file=schema.sql
-# سپس شناسه را بگذارید و این چهار خط را فعال کنید:
-# [[d1_databases]]
-# binding = "DB"
-# database_name = "poshtone-shop"
-# database_id = "PUT_ID_HERE"
-
-# پرداخت آنلاین: کد مرچنت را محرمانه ثبت کنید (داخل گیت ننویسید):
-#   npx wrangler secret put ZARINPAL_MERCHANT_ID
-# برای درگاه آزمایشی: npx wrangler secret put ZARINPAL_SANDBOX   (مقدار 1)

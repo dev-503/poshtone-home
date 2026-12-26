@@ -30,8 +30,6 @@ copyFileSync(here + "Vazirmatn.woff2", out + "assets/Vazirmatn.woff2");
 copyFileSync(here + "Vazirmatn-OFL.txt", out + "assets/Vazirmatn-OFL.txt");
 copyFileSync(K + "/css/LICENSE", out + "assets/Kashi-LICENSE.txt");
 
-for (const f of ["cart.js", "cart.css"]) copyFileSync(here + "shop/" + f, out + "assets/" + f);
-copyFileSync(here + "shop/checkout.html", out + "checkout.html");
 
 // نسخهٔ تک‌فایل برای پیش‌نمایش
 const b64 = (f) => R(here + f).toString("base64");
