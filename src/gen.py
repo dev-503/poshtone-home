@@ -1,7 +1,7 @@
 # تولید src/index.html از داده‌های محصولات
 import time
 def li(items): return "".join(f"<li>{{{{i:check:18:light}}}}<span>{x}</span></li>" for x in items)
-SITES = {"حساب‌یار":"hesabyiar.ir","پیمان":"hesabyiar.ir","هما اس‌ام‌اس":"homasms.ir","منوتم":"menutam.ir","دیدار میت":"didar.poshtone.ir","هوش مصنوعی دیا":"deia.ir"}
+SITES = {"حساب‌یار":"hesabyiar.ir","پیمان":"hesabyiar.ir","هما اس‌ام‌اس":"homasms.ir","منوتم":"menutam.ir","دیدار میت":"didar.poshtone.ir","هوش مصنوعی دیا":"deia.ir","فروشگاه اینترنتی زدست":"zedset.com"}
 def demo_btn(name):
     if name in SITES:
         d = SITES[name]
@@ -19,6 +19,8 @@ men = '<div class="v v-menu"><div class="phone"><div class="title">{{i:coffee:18
 didar = '<div class="v v-meet"><div class="grid">' + "".join(f'<div class="tile-v" style="--d:{i}"><span class="av">{{{{i:user:22:light}}}}</span><small>{n}</small><em></em></div>' for i,n in enumerate(["سارا","امیر","نگار","رضا"])) + '</div><div class="bar"><span>{{i:mic:18:light}}</span><span>{{i:video:18:light}}</span><span class="share">{{i:screen-share:18:light}}</span><span class="end">{{i:phone-call:18:light}}</span></div><div class="enc">{{i:lock:14:light}} رمزنگاری‌شده</div></div>'
 
 mob = '<div class="v v-mob"><div class="mph"><div class="bal"><small>موجودی صندوق</small><b>۱۲٬۴۸۰٬۰۰۰</b></div><div class="bars">' + "".join(f'<i style="--h:{h}%;--d:{k}"></i>' for k,h in enumerate([40,62,48,78,56,90,70])) + '</div>' + "".join(f'<div class="row2" style="--d:{k}"><span class="dot {c}">{{{{i:{ic}:16:light}}}}</span><b>{t}</b><em dir="ltr">{a}</em></div>' for k,(ic,t,a,c) in enumerate([("receipt","فروش","+۲٬۱۰۰٬۰۰۰","up"),("package","ورود کالا","۴۸ عدد","mid"),("wallet","هزینه","-۳۲۰٬۰۰۰","dn")])) + '<span class="fab">{{i:plus:22:light}}</span></div></div>'
+
+zed = '<div class="v v-zed"><div class="win"><div class="url"><i></i><i></i><i></i><span dir="ltr">zedset.com</span><em>{{i:lightning:14:light}} سریع</em></div><div class="srch">{{i:search:16:light}}<span>جستجوی کالا</span></div><div class="gr">' + "".join(f'<div class="pt" style="--d:{k}"><span style="--c:{c}">{{{{i:{ic}:22}}}}</span><b></b><s></s></div>' for k,(ic,c) in enumerate([("headphones","#6185fd"),("shopping-bag","#a477e0"),("star","#5fd9d0"),("heart","#c2417a"),("store","#6185fd"),("package","#a477e0")])) + '</div></div></div>'
 
 deia = '<div class="v v-deia"><div class="web"><svg viewBox="0 0 200 200" aria-hidden="true">' + "".join(f'<path d="M100 100Q{x2} {y2} {x} {y}"/><path class="fl" pathLength="100" style="--d:{k}" d="M100 100Q{x2} {y2} {x} {y}"/>' for k,(x,y,x2,y2) in enumerate([(100,22,130,60),(168,62,150,70),(168,138,150,130),(100,178,70,140),(32,138,52,130),(32,62,50,70)])) + '</svg><span class="orb"></span>' + "".join(f'<span class="nd" style="--x:{x}%;--y:{y}%;--d:{k}">{{{{i:{ic}:18}}}}</span>' for k,(x,y,ic) in enumerate([(50,11,"calculator"),(84,31,"calendar-check"),(84,69,"users"),(50,89,"fingerprint"),(16,69,"video"),(16,31,"chat")])) + '</div><div class="task"><p class="ask">«فاکتورهای معوق را پیگیری کن»</p><ol>' + "".join(f'<li style="--d:{i}"><i></i>{t}</li>' for i,t in enumerate(["خواندن اقساط","ثبت سند","ارسال پیامک"])) + '</ol></div></div>'
 
@@ -50,6 +52,9 @@ products = [
  ("menutam","wide","coffee","منوتم","منوساز دیجیتال کافه",
   "منوی کافه را خودتان بسازید و هر وقت خواستید تغییر دهید. مشتری با اسکن کد QR منوی به‌روز را روی گوشی می‌بیند.",
   ["دسته‌بندی، عکس، توضیح و قیمت هر محصول","تغییر قیمت بدون چاپ دوباره","اطلاعات کافه و شبکه‌های اجتماعی در یک صفحه"], men),
+ ("zedset","wide","store","فروشگاه اینترنتی زدست","فروشگاه اینترنتی و مارکت‌پلیس",
+  "فروشگاه اینترنتی با طراحی و کدنویسی اختصاصی، ساخته‌شده برای سرعت. فروشندگان مختلف در یک بازار آنلاین کالا عرضه می‌کنند و مشتری سریع جستجو و خرید می‌کند.",
+  ["مارکت‌پلیس با چند فروشنده","کدنویسی اختصاصی بدون قالب آماده","بارگذاری سریع صفحه‌ها"], zed),
 ]
 cards = ""
 for pid,cls,ic,name,sub,desc,feats,vis in products:
@@ -58,7 +63,7 @@ for pid,cls,ic,name,sub,desc,feats,vis in products:
 <p>{desc}</p><ul class="checks">{li(feats)}</ul>{demo_btn(name)}</div>
 <div class="visual" aria-hidden="true">{vis}</div></article>'''
 
-orbit_items = [("sparkles","دیا","p-deia",1),("buildings","ERP","p-erp",1),("calculator","حساب‌یار","p-hesabyar",1),("calendar-check","پیمان","p-payman",1),("smartphone","پیمان موبایل","p-paymobile",1),("fingerprint","روند","p-ravand",1),("users","CRM","p-crm",1),("coffee","منوتم","p-menutam",1),("video","دیدار میت","p-didar",1),("shield-check","مرزگارد","p-marzgard",2),("wallet","Payto","p-payto",2),("chat","هما","homa",2)]
+orbit_items = [("sparkles","دیا","p-deia",1),("buildings","ERP","p-erp",1),("calculator","حساب‌یار","p-hesabyar",1),("calendar-check","پیمان","p-payman",1),("smartphone","پیمان موبایل","p-paymobile",1),("fingerprint","روند","p-ravand",1),("users","CRM","p-crm",1),("coffee","منوتم","p-menutam",1),("video","دیدار میت","p-didar",1),("store","زدست","p-zedset",1),("shield-check","مرزگارد","p-marzgard",2),("wallet","Payto","p-payto",2),("chat","هما","homa",2)]
 import math
 orbit = ""; lines = ""
 for i,(ic,t,href,ring) in enumerate(orbit_items):
@@ -71,17 +76,17 @@ logo = '<img class="logo" src="assets/logo-mark.webp" width="160" height="160" a
 logo_full = '<img class="logo-full" src="assets/logo.webp" width="400" height="400" decoding="async" fetchpriority="high" alt="لوگوی پشتوان">'
 logo_lazy = logo_full.replace(' fetchpriority="high"', ' loading="lazy"')
 
-names = ["دیا","ERP سازمانی","حساب‌یار","پیمان","پیمان موبایل","روند","CRM","منوتم","دیدار میت","مرزگارد","Payto","هما اس‌ام‌اس"]
+names = ["دیا","ERP سازمانی","حساب‌یار","پیمان","پیمان موبایل","روند","CRM","منوتم","دیدار میت","زدست","مرزگارد","Payto","هما اس‌ام‌اس"]
 marq = "".join(f"<span>{x}</span>" for x in names)
 
 bars = "".join(f'<span><i style="--h:{a}%;--d:{i}"></i><i class="o" style="--h:{b}%;--d:{i}"></i></span>' for i,(a,b) in enumerate([(45,30),(60,38),(52,44),(75,40),(68,50),(90,46)]))
 
-faq = [("پشتوان چه محصولاتی دارد؟","نه نرم‌افزار (دیا، ERP سازمانی، حساب‌یار، پیمان، پیمان موبایل، روند، CRM، منوتم و دیدار میت)، دو افزونهٔ وردپرس (مرزگارد و Payto) و پنل پیامکی هما اس‌ام‌اس."),
+faq = [("پشتوان چه محصولاتی دارد؟","ده نرم‌افزار (دیا، ERP سازمانی، حساب‌یار، پیمان، پیمان موبایل، روند، CRM، منوتم، دیدار میت و فروشگاه زدست)، دو افزونهٔ وردپرس (مرزگارد و Payto) و پنل پیامکی هما اس‌ام‌اس."),
  ("کدام محصول برای کسب‌وکار من مناسب است؟","برای خودکار کردن کارها بین نرم‌افزارها دیا را ببینید. برای سازمان چندواحدی ERP، برای بازرگانی و تولیدی حساب‌یار، برای فروش قسطی پیمان و برای کافه منوتم و برای جلسات آنلاین امن دیدار میت را ببینید. اگر مطمئن نیستید، در فرم تماس کارتان را توضیح دهید."),
  ("می‌توانم قبل از خرید دمو ببینم؟","دیا، حساب‌یار، پیمان، منوتم، دیدار میت و هما اس‌ام‌اس از دکمهٔ «ورود به سایت» در دسترس‌اند. برای بقیهٔ محصولات «درخواست دمو» را بزنید."),
  ("افزونه‌ها روی چه سایتی نصب می‌شوند؟","مرزگارد و Payto افزونهٔ وردپرس هستند و روی سایت وردپرسی شما نصب می‌شوند.")]
 faqh = "".join(f'<details class="k-accordion__item" name="faq"{" open" if i==0 else ""}><summary class="k-accordion__trigger">{q}</summary><div class="k-accordion__content">{a}</div></details>' for i,(q,a) in enumerate(faq))
-options = "".join(f"<option>{x}</option>" for x in ["مشاوره / نمی‌دانم","هوش مصنوعی دیا","ERP سازمانی پشتوان","حساب‌یار","پیمان","روند","CRM پشتوان","منوتم","دیدار میت","مرزگارد","Payto","هما اس‌ام‌اس","ساخت نرم‌افزار سفارشی"])
+options = "".join(f"<option>{x}</option>" for x in ["مشاوره / نمی‌دانم","هوش مصنوعی دیا","ERP سازمانی پشتوان","حساب‌یار","پیمان","روند","CRM پشتوان","منوتم","دیدار میت","فروشگاه اینترنتی زدست","مرزگارد","Payto","هما اس‌ام‌اس","ساخت نرم‌افزار سفارشی"])
 
 t = open(__file__.replace("gen.py","template.html"),encoding="utf-8").read()
 for k,v in dict(V=str(int(time.time())),LOGO=logo,LOGOFULL=logo_full,LOGOLAZY=logo_lazy,CARDS=cards,ORBIT=orbit,LINES=lines,MARQ=marq,FAQ=faqh,BARS=bars,OPTIONS=options).items():
